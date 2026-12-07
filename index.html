@@ -161,7 +161,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
       <h3>Termômetro do MEI</h3><p class="sub">Veja quanto do limite anual você já usou e se vai estourar até dezembro.</p>
       <div class="pair">
         <div><label for="fat">Faturou no ano até agora (R$)</label><input id="fat" inputmode="decimal" value="52.000"></div>
-        <div><label for="mes">Mês atual</label><select id="mes"></select></div>
+        <div class="pair"><div><label for="ano2">Ano</label><select id="ano2"></select></div><div><label for="mes">Mês atual</label><select id="mes"></select></div></div>
       </div>
       <label class="ck"><input type="checkbox" id="novo"> Abri o MEI este ano</label>
       <div id="abertBox" hidden><label for="abert">Mês de abertura</label><select id="abert"></select></div>
@@ -320,7 +320,7 @@ const ico=(p)=>`<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" hei
 const G='#c9a45c',W='#f3efe6';
 const SV=[
  ['Abertura de empresa','CNPJ, inscrições, alvará e enquadramento certo desde o primeiro dia.',`<path d="M13 31V17l9-6 9 6v14z" fill="none" stroke="${G}" stroke-width="2"/><rect x="19" y="23" width="6" height="8" fill="${W}"/>`],
- ['Contabilidade para MEI','DAS em dia, declaração anual e alerta antes de passar do limite.',`<circle cx="22" cy="18" r="5" fill="${G}"/><path d="M12 33a10 10 0 0 1 20 0" fill="none" stroke="${W}" stroke-width="2"/>`],
+ ['Contabilidade para MEI','DAS em dia, declaração anual e alerta antes de passar do novo limite de R$ 110 mil (2027).',`<circle cx="22" cy="18" r="5" fill="${G}"/><path d="M12 33a10 10 0 0 1 20 0" fill="none" stroke="${W}" stroke-width="2"/>`],
  ['Simples Nacional','Apuração mensal, pró-labore e todas as obrigações sem atraso.',`<rect x="12" y="12" width="20" height="20" rx="3" fill="none" stroke="${G}" stroke-width="2"/><path d="M16 22l4 4 8-9" fill="none" stroke="${W}" stroke-width="2.4"/>`],
  ['Lucro Presumido','Impostos, SPED e balanço para empresas que já cresceram.',`<path d="M12 32h20" stroke="${W}" stroke-width="2"/><rect x="14" y="22" width="4" height="9" fill="${G}"/><rect x="20" y="17" width="4" height="14" fill="${G}"/><rect x="26" y="12" width="4" height="19" fill="${W}"/>`],
  ['Departamento pessoal','Folha, férias, 13º, rescisões e eSocial dos seus funcionários.',`<circle cx="17" cy="18" r="4" fill="${G}"/><circle cx="28" cy="18" r="4" fill="${W}"/><path d="M10 32a7 7 0 0 1 14 0M21 32a7 7 0 0 1 14 0" fill="none" stroke="${G}" stroke-width="2"/>`],
@@ -333,7 +333,7 @@ document.getElementById('svc').innerHTML=SV.map(s=>`<article class="sv">${ico(s[
 /* ---------- Diagnóstico ---------- */
 const QS=[
  {q:'Qual é a sua situação hoje?',k:'sit',o:['Sou MEI','Tenho empresa no Simples','Tenho empresa em outro regime','Quero abrir uma empresa','Sou pessoa física (IR)']},
- {q:'Quanto entra por mês, mais ou menos?',k:'fat',o:['Até R$ 6.750','De R$ 6.750 a R$ 30 mil','De R$ 30 mil a R$ 150 mil','Mais de R$ 150 mil']},
+ {q:'Quanto entra por mês, mais ou menos?',k:'fat',o:['Até R$ 9 mil','De R$ 9 mil a R$ 30 mil','De R$ 30 mil a R$ 150 mil','Mais de R$ 150 mil']},
  {q:'Tem funcionários?',k:'func',o:['Não','1 a 3','4 a 10','Mais de 10']},
  {q:'O que mais te preocupa agora?',k:'dor',o:['Pagar menos imposto','Resolver pendências e multas','Organizar tudo e não perder prazo','Trocar de contador']}
 ];
@@ -342,9 +342,9 @@ const dB=document.getElementById('diagBody'),stepsEl=[...document.querySelectorA
 function rec(){
  const s=ans.sit,f=ans.fat,fu=ans.func;let t,l=[];
  if(s==='Sou pessoa física (IR)'){t='Imposto de Renda feito por contador';l=['Revisão de todos os rendimentos e deduções','Envio no prazo e acompanhamento da malha fina','Organização dos documentos para o ano seguinte']}
- else if(s==='Quero abrir uma empresa'){t=f==='Até R$ 6.750'&&fu==='Não'?'Você pode começar como MEI':'O melhor caminho é abrir uma ME no Simples Nacional';l=['Escolha da atividade (CNAE) e do regime certo','Abertura completa do CNPJ, inscrições e alvará','Planejamento do imposto antes do primeiro faturamento']}
- else if(s==='Sou MEI'&&(f!=='Até R$ 6.750'||fu==='4 a 10'||fu==='Mais de 10')){t='Atenção: é hora de deixar de ser MEI';l=['Seu faturamento ou equipe já passa do que o MEI permite','Migrar para ME no Simples evita desenquadramento e cobrança retroativa','Fazemos a transição sem parar o seu negócio']}
- else if(s==='Sou MEI'){t='Seu MEI está no caminho certo';l=['Vamos manter o DAS e a declaração anual em dia','Acompanhar o limite de R$ 81 mil mês a mês','Avisar a hora certa de crescer para ME']}
+ else if(s==='Quero abrir uma empresa'){t=f==='Até R$ 9 mil'&&(fu==='Não'||fu==='1 a 3')?'Você pode começar como MEI':'O melhor caminho é abrir uma ME no Simples Nacional';l=['Escolha da atividade (CNAE) e do regime certo','Abertura completa do CNPJ, inscrições e alvará','Planejamento do imposto antes do primeiro faturamento']}
+ else if(s==='Sou MEI'&&(f!=='Até R$ 9 mil'||fu==='4 a 10'||fu==='Mais de 10')){t='Atenção: é hora de deixar de ser MEI';l=['Seu faturamento ou equipe passa do que o MEI permite (R$ 110 mil por ano e até 2 funcionários a partir de 2027)','Migrar para ME no Simples evita desenquadramento e cobrança retroativa','Fazemos a transição sem parar o seu negócio']}
+ else if(s==='Sou MEI'){t='Seu MEI está no caminho certo';l=['Vamos manter o DAS e a declaração anual em dia','Acompanhar o limite (R$ 110 mil em 2027, R$ 140 mil em 2028) mês a mês','Avisar a hora certa de crescer para ME']}
  else if(f==='Mais de R$ 150 mil'||s==='Tenho empresa em outro regime'){t='Vale fazer um planejamento tributário';l=['Comparamos Simples, Lucro Presumido e Lucro Real com os seus números','Muitas empresas pagam mais imposto do que precisam','Folha e obrigações acessórias em dia']}
  else{t='Simples Nacional bem cuidado';l=['Conferência do anexo e da alíquota que você paga','Pró-labore e folha organizados','Todas as guias com antecedência, todo mês']}
  if(ans.dor==='Resolver pendências e multas')l.push('Levantamento e regularização das pendências');
@@ -366,15 +366,17 @@ dB.addEventListener('click',e=>{const o=e.target.closest('.opt');
 drawDiag();
 
 /* ---------- Termômetro MEI ---------- */
-const LIM=81000,MON=6750;
+const LIMY=y=>y<=2026?81000:y===2027?110000:140000;
 const mesSel=document.getElementById('mes'),abSel=document.getElementById('abert');
 mesSel.innerHTML=abSel.innerHTML=MES.map((m,i)=>`<option value="${i}">${m[0].toUpperCase()+m.slice(1)}</option>`).join('');
 mesSel.value=today.getMonth();abSel.value=0;
+const anoSel=document.getElementById('ano2');anoSel.innerHTML=[today.getFullYear(),today.getFullYear()+1].map(y=>`<option>${y}</option>`).join('');
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const num=s=>{const v=parseFloat(String(s).replace(/[^\d,]/g,'').replace(',','.'));return isNaN(v)?0:v};
 function meter(){
  const fat=num(fat_.value),m=+mesSel.value,novo=nv.checked,ab=novo?+abSel.value:0;
  document.getElementById('abertBox').hidden=!novo;
+ const Y=+anoSel.value,LIM=LIMY(Y),MON=LIM/12;
  const lim=novo?MON*(12-ab):LIM;
  const mesesPassados=Math.max(1,m-ab+1);
  const proj=fat/mesesPassados*(12-ab);
@@ -390,10 +392,10 @@ function meter(){
  else if(proj>lim)v=`No ritmo atual você deve fechar o ano em cerca de ${brl(proj)}, acima do limite. É a hora de planejar a passagem para ME.`;
  else if(p>=80)v='Você está perto do limite. Acompanhe mês a mês e evite surpresas em dezembro.';
  else v=`Tudo tranquilo. No ritmo atual, o ano deve fechar perto de ${brl(proj)}.`;
- document.getElementById('verd').textContent=v+' (Limite do MEI de R$ 81 mil por ano, ou R$ 6.750 por mês de atividade no ano da abertura.)';
+ document.getElementById('verd').textContent=v+` (Limite do MEI em ${Y}: ${brl(LIM)} por ano, ou ${brl(MON)} por mês de atividade no ano da abertura. Pela Lei Complementar 238/2026, o teto é de R$ 81 mil até 2026, R$ 110 mil em 2027 e R$ 140 mil a partir de 2028.)`;
 }
 const fat_=document.getElementById('fat'),nv=document.getElementById('novo');
-[fat_,mesSel,nv,abSel].forEach(el=>el.addEventListener('input',meter));nv.addEventListener('change',meter);
+[fat_,mesSel,nv,abSel,anoSel].forEach(el=>el.addEventListener('input',meter));nv.addEventListener('change',meter);
 meter();
 
 /* ---------- Avaliações (texto real do Google) ---------- */
