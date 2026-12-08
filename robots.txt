@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /ig/
+Sitemap: https://aclcontabilidade.vercel.app/sitemap.xml
