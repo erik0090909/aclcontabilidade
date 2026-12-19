@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Diagnóstico rápido | ACL Contabilidade Caruaru</title>
 <meta name="description" content="Sua empresa está pagando o imposto certo? Responda 4 perguntas e fale direto com o contador. ACL Contabilidade, Caruaru desde 1983.">
-<meta property="og:title" content="Sua empresa está pagando o imposto certo?">
+<meta property="og:title" content="Você sabe se paga imposto a mais?">
 <meta property="og:description" content="4 perguntas, resultado na hora. ACL Contabilidade, Caruaru desde 1983.">
 <meta property="og:image" content="https://aclcontabilidade.vercel.app/logo.png">
 <meta property="og:url" content="https://aclcontabilidade.vercel.app/diagnostico">
@@ -38,7 +38,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .res h2{font:700 24px/1.15 Georgia,serif;margin:0 0 10px}
 .res ul{margin:0 0 16px;padding-left:20px}.res li{margin:6px 0}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:999px;font:700 17px Inter,system-ui,sans-serif;text-decoration:none;border:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 18px;text-align:center;border-radius:999px;font:700 16px Inter,system-ui,sans-serif;text-decoration:none;border:0}
 .btn.wa{background:var(--wa);color:#fff}
 .btn svg{width:22px;height:22px}
 .revs{margin:26px 0 0;display:grid;gap:10px}
@@ -59,8 +59,8 @@ h1 em{font-style:normal;color:var(--gold)}
     <a href="/?site=1">Ver site completo</a>
   </div>
 
-  <h1>Sua empresa está pagando o <em>imposto certo?</em></h1>
-  <p class="sub">Responda 4 perguntas e veja o que merece atenção.</p>
+  <h1>Você sabe se paga <em>imposto a mais?</em></h1>
+  <p class="sub">4 toques, sem cadastro. O resultado sai na hora.</p>
   <ul class="proof"><li>★ 5,0 no Google</li><li>Caruaru desde 1983</li><li>Fale direto com o contador</li></ul>
 
   <section class="card" aria-live="polite">
@@ -84,24 +84,24 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 document.getElementById('dockWa').href=waLink('Olá, ACL! Vim pelo Instagram e quero falar com o contador.');
 
 const QS=[
- {q:'Qual é a sua situação hoje?',k:'sit',o:['Tenho empresa no Simples','Tenho empresa em outro regime','Sou MEI','Quero abrir uma empresa','Sou pessoa física (IR)']},
- {q:'Quanto entra por mês, mais ou menos?',k:'fat',o:['Até R$ 9 mil','De R$ 9 mil a R$ 30 mil','De R$ 30 mil a R$ 150 mil','Mais de R$ 150 mil']},
- {q:'Tem funcionários?',k:'func',o:['Não','1 a 3','4 a 10','Mais de 10']},
- {q:'O que mais te preocupa agora?',k:'dor',o:['Pagar o imposto certo','Resolver pendências e multas','Não perder prazo','Entender o que eu pago']}
+ {q:'Você é:',k:'sit',o:['Empresa no Simples','Empresa em outro regime','MEI','Vou abrir empresa','Pessoa física (Imposto de Renda)']},
+ {q:'Quanto vende por mês?',k:'fat',o:['Até R$ 9 mil','R$ 9 mil a R$ 30 mil','R$ 30 mil a R$ 150 mil','Mais de R$ 150 mil']},
+ {q:'Quantos funcionários?',k:'func',o:['Nenhum','1 a 3','4 a 10','Mais de 10']},
+ {q:'O que mais te tira o sono?',k:'dor',o:['Pagar imposto a mais','Multa ou pendência','Perder prazo','Não entender as guias']}
 ];
 let step=0,ans={},started=false;
 const box=document.getElementById('box'),bar=document.getElementById('bar');
 
 function rec(){
  const s=ans.sit,f=ans.fat,fu=ans.func;let t,l=[];
- if(s==='Sou pessoa física (IR)'){t='Imposto de Renda com contador';l=['Conferir rendimentos e deduções','Entregar no prazo e acompanhar a malha fina']}
- else if(s==='Quero abrir uma empresa'){t=f==='Até R$ 9 mil'&&(fu==='Não'||fu==='1 a 3')?'Você pode começar como MEI':'O caminho provável é uma ME no Simples';l=['Escolher a atividade (CNAE) e o regime certo','Planejar o imposto antes do primeiro faturamento']}
- else if(s==='Sou MEI'&&(f!=='Até R$ 9 mil'||fu==='4 a 10'||fu==='Mais de 10')){t='Atenção: talvez seja hora de sair do MEI';l=['Faturamento ou equipe acima do que o MEI permite','Migrar a tempo evita cobrança retroativa']}
- else if(s==='Sou MEI'){t='Seu MEI parece em ordem';l=['Manter DAS e declaração anual em dia','Acompanhar o limite do ano mês a mês']}
- else if(f==='Mais de R$ 150 mil'||s==='Tenho empresa em outro regime'){t='Vale comparar os regimes';l=['Simples, Presumido e Real com os seus números','A reforma tributária muda as contas a partir de 2027']}
- else{t='Ponto de atenção: alíquota e anexo do Simples';l=['Conferir se o anexo e a alíquota estão corretos','Pró-labore e folha organizados']}
- if(ans.dor==='Resolver pendências e multas')l.push('Levantar e regularizar pendências');
- if(ans.dor==='Entender o que eu pago')l.push('Explicar cada guia que você paga');
+ if(s.startsWith('Pessoa física')){t='Seu Imposto de Renda merece um contador';l=['Dedução esquecida é dinheiro que fica com a Receita','Erro na declaração leva para a malha fina']}
+ else if(s==='Vou abrir empresa'){t=f==='Até R$ 9 mil'&&(fu==='Nenhum'||fu==='1 a 3')?'Dá para começar como MEI':'O seu caminho provável é uma ME no Simples';l=['A atividade escolhida muda o imposto que você paga','Melhor decidir antes de emitir a primeira nota']}
+ else if(s==='MEI'&&(f!=='Até R$ 9 mil'||fu==='4 a 10'||fu==='Mais de 10')){t='Cuidado: seu negócio pode ter passado do MEI';l=['Faturamento ou equipe acima do limite do MEI','Sair na hora certa evita cobrança retroativa']}
+ else if(s==='MEI'){t='Seu MEI parece em ordem';l=['Fique de olho no limite do ano, mês a mês','DAS e declaração anual sempre em dia']}
+ else if(f==='Mais de R$ 150 mil'||s==='Empresa em outro regime'){t='Vale comparar os regimes com os seus números';l=['Simples, Presumido e Real dão contas bem diferentes','A reforma tributária muda essa conta a partir de 2027']}
+ else{t='Seu Simples merece uma conferida';l=['Anexo ou alíquota errados fazem pagar a mais','Pró-labore e folha também mexem no imposto']}
+ if(ans.dor==='Multa ou pendência')l.push('Pendência cresce com juros: quanto antes, melhor');
+ if(ans.dor==='Não entender as guias')l.push('Você tem direito de entender cada guia que paga');
  return {t,l};
 }
 function draw(){
@@ -111,7 +111,7 @@ function draw(){
   box.innerHTML=`<p class="n">Pergunta ${step+1} de ${QS.length}</p><p class="q">${Q.q}</p><div class="opts">${Q.o.map(o=>`<button type="button" class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>${step?'<button type="button" class="back" id="bk">← Voltar</button>':''}`;
  }else{const r=rec();
   const msg=`Olá, ACL! Fiz o diagnóstico rápido.\n• Situação: ${ans.sit}\n• Faturamento mensal: ${ans.fat}\n• Funcionários: ${ans.func}\n• Preocupação: ${ans.dor}\nResultado: ${r.t}. Quero falar com o contador.`;
-  box.innerHTML=`<div class="res"><h2>${esc(r.t)}</h2><ul>${r.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">Enviar meu resultado no WhatsApp</a><p class="note">Orientação inicial. O contador confirma com os seus números.</p></div><button type="button" class="back" id="rs">↺ Refazer</button>`;
+  box.innerHTML=`<div class="res"><h2>${esc(r.t)}</h2><ul>${r.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">Enviar ao contador no WhatsApp</a><p class="note">É uma orientação inicial. O contador confere com os seus números, sem compromisso.</p></div><button type="button" class="back" id="rs">↺ Refazer</button>`;
   window.aclTrack&&aclTrack('Lead');
  }
 }
